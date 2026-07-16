@@ -1,0 +1,199 @@
+/* Custom styling for InkVerse AI Librarian interface */
+
+/* Load Serif and Sans Serif fonts */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Apply base styling to the app */
+.stApp {
+    background-color: #FAF6EE !important;
+    color: #2E1E12 !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+/* Customize Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif !important;
+    color: #4A2E1B !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar Custom Styling */
+section[data-testid="stSidebar"] {
+    background-color: #1F150D !important;
+    border-right: 1px solid #362215 !important;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #F5EFEB !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 {
+    font-family: 'Playfair Display', serif !important;
+    color: #EAD5C3 !important;
+}
+
+/* Style Sidebar buttons */
+.stButton > button {
+    border-radius: 8px !important;
+    border: 1px solid #D97706 !important;
+    background-color: transparent !important;
+    color: #D97706 !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    font-weight: 500 !important;
+}
+
+.stButton > button:hover {
+    background-color: #D97706 !important;
+    color: #FAF6EE !important;
+    border-color: #D97706 !important;
+    box-shadow: 0 4px 6px -1px rgba(217, 119, 6, 0.2) !important;
+}
+
+/* Cozy suggestion cards */
+.suggestion-card {
+    background-color: #F1EAD8 !important;
+    border: 1px solid #DFD2BC !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease-in-out !important;
+    margin-bottom: 12px !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+
+.suggestion-card:hover {
+    border-color: #D97706 !important;
+    background-color: #ECE3CE !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05) !important;
+}
+
+.suggestion-title {
+    font-family: 'Playfair Display', serif !important;
+    font-weight: bold !important;
+    font-size: 1.1rem !important;
+    color: #5C3D24 !important;
+    margin-bottom: 4px !important;
+}
+
+.suggestion-body {
+    font-size: 0.9rem !important;
+    color: #6B5542 !important;
+    line-height: 1.4 !important;
+}
+
+/* Chat Message Styling */
+[data-testid="stChatMessage"] {
+    background-color: transparent !important;
+    padding: 1rem 0 !important;
+    border-bottom: 1px solid #ECE3CE !important;
+}
+
+/* Target specific roles if possible, or build custom containers */
+.message-bubble-user {
+    background-color: #EADFC9 !important;
+    border: 1px solid #DFD2BC !important;
+    color: #2E1E12 !important;
+    padding: 14px 18px !important;
+    border-radius: 18px 18px 2px 18px !important;
+    margin-bottom: 10px !important;
+    max-width: 80% !important;
+    float: right !important;
+    clear: both !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+}
+
+.message-bubble-assistant {
+    background-color: #FDFBF7 !important;
+    border: 1px solid #EADFC9 !important;
+    color: #2E1E12 !important;
+    padding: 14px 18px !important;
+    border-radius: 18px 18px 18px 2px !important;
+    margin-bottom: 10px !important;
+    max-width: 85% !important;
+    float: left !important;
+    clear: both !important;
+    font-family: 'Lora', serif !important;
+    font-size: 1.05rem !important;
+    line-height: 1.6 !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
+}
+
+.message-meta {
+    font-size: 0.75rem !important;
+    color: #8E7A6B !important;
+    margin-bottom: 4px !important;
+    clear: both !important;
+}
+
+/* Chat Input Styling */
+[data-testid="stChatInput"] {
+    background-color: #FDFBF7 !important;
+    border: 1px solid #DFD2BC !important;
+    border-radius: 24px !important;
+    color: #2E1E12 !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: #D97706 !important;
+    box-shadow: 0 0 0 1px #D97706 !important;
+}
+
+/* History lists active items */
+.history-item {
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    margin-bottom: 4px !important;
+    cursor: pointer !important;
+    transition: background-color 0.2s !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+.history-item:hover {
+    background-color: #362215 !important;
+}
+
+.history-item-active {
+    background-color: #D97706 !important;
+    color: #FAF6EE !important;
+}
+
+.history-item-active:hover {
+    background-color: #B45309 !important;
+}
+
+/* Copy button & general icons */
+.icon-btn {
+    background: none !important;
+    border: none !important;
+    color: #D97706 !important;
+    cursor: pointer !important;
+    padding: 2px !important;
+    font-size: 0.85rem !important;
+}
+
+.icon-btn:hover {
+    color: #B45309 !important;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #FAF6EE;
+}
+::-webkit-scrollbar-thumb {
+    background: #DFD2BC;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #D97706;
+}

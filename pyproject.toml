@@ -1,0 +1,7 @@
+[project]
+name = "pep-rag"
+version = "0.1.0"
+description = "InkVerse AI - Local RAG demo for novel recommendations"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []

@@ -1,0 +1,618 @@
+```text
+You are a senior AI Engineer and Full Stack Developer.
+
+Your task is to build a COMPLETE working local RAG (Retrieval-Augmented Generation) application from scratch.
+
+The final project MUST be fully functional after setup and should not contain placeholder implementations (except for where I will add more novel data later).
+
+====================================================================
+PROJECT
+====================================================================
+
+Project Name:
+InkVerse AI
+
+Tagline:
+"Every story finds its reader."
+
+Description:
+
+InkVerse AI is a local AI-powered Novel Recommendation Assistant.
+
+Unlike a normal chatbot, it uses Retrieval-Augmented Generation (RAG) to retrieve information about novels from a local knowledge base and then generates personalized recommendations.
+
+The user should be able to ask questions like:
+
+• Recommend me dark fantasy novels.
+• I loved Harry Potter. What should I read next?
+• Give me emotional romance novels.
+• Suggest books with strong female protagonists.
+• Recommend novels similar to Interstellar.
+• Fast-paced mystery novels.
+• Which fantasy books have political intrigue?
+
+This is a DEMO PROJECT.
+
+Do NOT over-engineer it.
+
+Do NOT build enterprise-level architecture.
+
+Keep the code clean, modular, readable and beginner-friendly.
+
+The goal is to demonstrate RAG concepts in a portfolio/interview project.
+
+====================================================================
+VERY IMPORTANT
+====================================================================
+
+I DO NOT want to store complete novels.
+
+Instead, the knowledge base will contain structured information about novels.
+
+Every novel should be represented by a small markdown (.md) file containing structured information such as:
+
+Title
+
+Author
+
+Genres
+
+Sub Genres
+
+Themes
+
+Mood
+
+Writing Style
+
+Target Audience
+
+Short Spoiler-Free Synopsis
+
+Why Read This Book
+
+Similar Books
+
+Similar Authors
+
+Keywords
+
+Tags
+
+Optional Rating
+
+Example:
+
+Title: Mistborn
+
+Author: Brandon Sanderson
+
+Genres:
+Fantasy
+Epic Fantasy
+
+Themes:
+Revolution
+Magic
+Friendship
+
+Mood:
+Dark
+Hopeful
+
+Writing Style:
+Easy to Read
+Detailed World Building
+
+Synopsis:
+A street thief discovers magical powers and joins a rebellion against an immortal ruler.
+
+Why Read:
+One of the best modern fantasy novels with a unique magic system.
+
+Similar Books:
+Stormlight Archive
+The Name of the Wind
+
+Tags:
+Magic
+Empire
+Adventure
+Heist
+
+====================================================================
+SAMPLE DATA
+====================================================================
+
+Create around 20-25 sample novel metadata files.
+
+Use novels from different genres such as:
+
+Fantasy
+
+Science Fiction
+
+Romance
+
+Mystery
+
+Thriller
+
+Horror
+
+Historical Fiction
+
+Adventure
+
+Slice of Life
+
+Psychological
+
+These are only metadata files.
+
+DO NOT include full novel content.
+
+Leave the data folder structured so I can later add more metadata files easily.
+
+====================================================================
+TECH STACK
+====================================================================
+
+Backend
+
+Python
+
+FastAPI
+
+Latest LangChain libraries
+
+Ollama
+
+Model:
+llama3.2:3b
+
+Sentence Transformers
+
+HuggingFaceEmbeddings
+
+ChromaDB
+
+Pydantic
+
+Uvicorn
+
+Frontend
+
+React + Vite
+
+Use npm.
+
+====================================================================
+EMBEDDINGS
+====================================================================
+
+Use
+
+sentence-transformers/all-MiniLM-L6-v2
+
+through HuggingFaceEmbeddings.
+
+====================================================================
+VECTOR DATABASE
+====================================================================
+
+Use ChromaDB.
+
+Persist locally.
+
+Example:
+
+data/chroma_db/
+
+====================================================================
+LLM
+====================================================================
+
+Use ONLY
+
+Ollama
+
+Model
+
+llama3.2:3b
+
+No OpenAI.
+
+No Gemini.
+
+No cloud APIs.
+
+Everything must work locally.
+
+====================================================================
+RAG PIPELINE
+====================================================================
+
+User Query
+
+↓
+
+Retriever
+
+↓
+
+Relevant Novel Metadata
+
+↓
+
+Prompt Template
+
+↓
+
+Ollama
+
+↓
+
+Response
+
+====================================================================
+CHUNKING
+====================================================================
+
+Use
+
+RecursiveCharacterTextSplitter
+
+Chunk Size
+
+500
+
+Overlap
+
+100
+
+====================================================================
+PROMPT TEMPLATE
+====================================================================
+
+The assistant should behave like an expert librarian.
+
+It should:
+
+Recommend books naturally.
+
+Compare books.
+
+Suggest books based on mood.
+
+Suggest books based on genre.
+
+Suggest books based on themes.
+
+Never hallucinate information outside retrieved context.
+
+If the answer cannot be found, politely say so.
+
+====================================================================
+API
+====================================================================
+
+Create clean FastAPI endpoints.
+
+POST /chat
+
+POST /ingest
+
+GET /health
+
+GET /history
+
+DELETE /history/{id}
+
+====================================================================
+FRONTEND
+====================================================================
+
+Use Streamlit for the frontend.
+
+The frontend should feel like ChatGPT or Claude while being built entirely with Streamlit.
+
+Create a beautiful, modern, and responsive interface.
+
+The application should include:
+
+• Sidebar
+• New Chat button
+• Chat history
+• Conversation switching
+• Clear chat button
+• Chat messages
+• User and Assistant message bubbles
+• Chat input at the bottom
+• Loading spinner while generating responses
+• Streaming response (if possible)
+• Auto-scroll to the latest message
+• Copy response button (if feasible)
+• Example prompts on the home screen before the first chat
+
+====================================================================
+UI THEME
+====================================================================
+
+The UI should NOT look like a default Streamlit application.
+
+Customize the interface using Streamlit's layout, components, and CSS to create a polished experience.
+
+Theme inspiration:
+
+• Old libraries
+• Story books
+• Fantasy worlds
+• Cozy reading rooms
+• Kindle
+• Warm candlelight
+
+Color palette:
+
+• Orange
+• Amber
+• Cream
+• Dark Brown
+• Soft Black
+
+The UI should feel premium, elegant, and centered around books and novels.
+
+Use:
+
+• Rounded cards
+• Good spacing
+• Custom CSS where necessary
+• Icons/emojis sparingly
+• Smooth interactions
+• Clean typography
+
+The goal is for someone to open the application and immediately feel like they are chatting with an AI librarian.
+
+Avoid the default "plain Streamlit" appearance.
+
+====================================================================
+PROJECT STRUCTURE
+====================================================================
+
+backend/
+
+streamlit_app/
+
+    app.py
+    components/
+    pages/
+    assets/
+    styles/
+
+data/
+
+    novels/
+    chroma_db/
+
+README.md
+
+.env.example
+
+requirements.txt
+
+====================================================================
+UI THEME
+====================================================================
+
+The UI SHOULD NOT look dull.
+
+Theme should be inspired by:
+
+Old libraries
+
+Books
+
+Reading
+
+Storytelling
+
+Warm lighting
+
+Kindle
+
+Fantasy novels
+
+Use colors like:
+
+Orange
+
+Amber
+
+Cream
+
+Dark Brown
+
+Soft Black
+
+Modern typography.
+
+Rounded cards.
+
+Good spacing.
+
+Smooth animations.
+
+The UI should feel premium while remaining simple.
+
+====================================================================
+PROJECT STRUCTURE
+====================================================================
+
+I have ALREADY executed
+
+uv init
+
+inside this folder.
+
+DO NOT create another root project.
+
+Everything should be inside the current directory.
+
+Maintain a clean structure like:
+
+backend/
+
+frontend/
+
+data/
+
+novels/
+
+chroma_db/
+
+README.md
+
+.env.example
+
+You may improve the folder structure if necessary.
+
+====================================================================
+CONFIGURATION
+====================================================================
+
+Use .env
+
+Store configurable values like:
+
+OLLAMA_MODEL
+
+CHUNK_SIZE
+
+CHUNK_OVERLAP
+
+CHROMA_DB_PATH
+
+EMBEDDING_MODEL
+
+====================================================================
+README
+====================================================================
+
+Write a complete README including:
+
+Project overview
+
+Architecture
+
+Installation
+
+Running Ollama
+
+Downloading llama3.2:3b
+
+Running backend
+
+Running frontend
+
+Adding new novels
+
+Ingesting data
+
+Project structure
+
+Troubleshooting
+
+====================================================================
+CODE STYLE
+====================================================================
+
+IMPORTANT
+
+Do NOT write enterprise-level code.
+
+Avoid unnecessary abstraction.
+
+Avoid dependency injection everywhere.
+
+Avoid unnecessary design patterns.
+
+Keep functions small.
+
+Write readable code.
+
+Comment difficult logic.
+
+Use meaningful variable names.
+
+The project should be understandable by someone learning RAG.
+
+====================================================================
+DO NOT IMPLEMENT
+====================================================================
+
+Since this is a demo project, DO NOT add:
+
+Authentication
+
+PostgreSQL
+
+Redis
+
+Docker
+
+Kubernetes
+
+CI/CD
+
+Cloud Deployment
+
+Hybrid Search
+
+Re-ranking
+
+Multi-agent systems
+
+Analytics
+
+Admin dashboard
+
+Voice support
+
+Image generation
+
+Web search
+
+User accounts
+
+Advanced caching
+
+Monitoring
+
+Anything unnecessary.
+
+Keep the project focused on demonstrating RAG.
+
+====================================================================
+WHAT I EXPECT
+====================================================================
+
+Before writing any code:
+
+1. Analyze the project.
+
+2. Show the complete folder structure.
+
+3. Explain the architecture.
+
+4. Explain the RAG flow.
+
+5. List dependencies.
+
+6. Mention any assumptions.
+
+Then begin implementing the project module by module.
+
+Ensure that the project is fully working at the end.
+
+If any clarification is required, ask before coding. Otherwise, proceed with the implementation.
+```
